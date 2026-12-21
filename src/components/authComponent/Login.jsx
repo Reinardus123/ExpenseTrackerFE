@@ -1,24 +1,54 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Lock,Eye,EyeClosed,User } from "lucide-react";
+import { login } from "../../service/authService";
+import Swal from "sweetalert2";
 
-function Login({onClose}){
+function Login({isOpen}){
 
     const [showPassword, setShowPassword] = useState(false);
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const navigate = useNavigate();
+
+    
+
+    async function handleLogin(e){
+        e.preventDefault();
+
+        try{
+            const response = await login({
+                username,
+                password
+            });           
+             Swal.fire({
+                icon: "success",
+                title: "Login Success",
+                text: `Welcome ${response.username}!`,
+                confirmButtonColor: "#41AB5D"
+            }).then(() => {
+                 localStorage.setItem("token", response.token);
+                 localStorage.setItem("username", response.username);
+                 navigate("/dashboard")
+            })
+        } catch(error){
+
+            console.log(error);
+            
+            Swal.fire({
+                icon: "error",
+                title: "Login Failed",
+                text: "Please check your username or password",
+                confirmButtonColor: "#41AB5D"
+            })
+        }
+    }
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md px-4">
 
             <div className="relative w-full max-w-xl overflow-hidden bg-white md:min-h-[500px] rounded-xl bg-white p-8 shadow-xl">
-                <button 
-                    type="button"
-                    onClick={onClose}
-                    className="absolute right-5 top-5 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-xl text-gray-600 shadow-sm transition hover:bg-gray-100 hover:text-black cursor-pointer"
-                >
-                    <X size={20}/>
-
-                </button>
-
                 <div className="text-center">
                     <div className="mx-auto mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl">
                         <Lock size={24} color="green"/>
@@ -33,7 +63,7 @@ function Login({onClose}){
                     </p>
                 </div>
 
-                <form action="">
+                <form onSubmit={handleLogin}>
                     <div className="flex-row items-center justify-center mt-5">
                         <label className="mb-2 block text-sm font-medium text-gray-700">
                             Username
@@ -44,6 +74,8 @@ function Login({onClose}){
                                 type="text" 
                                 placeholder="Enter your username"
                                 className="w-full outline-none"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
                                 required
                              />
 
@@ -60,6 +92,9 @@ function Login({onClose}){
                             type={showPassword ? "text" : "password"}
                             placeholder="Enter your password"
                             className="w-full outline-none"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
                         />
                         <button
                             type="button"
@@ -80,6 +115,13 @@ function Login({onClose}){
 
                     </button>
                 </form>
+
+                <p className="text-center text-gray-500 mt-8 cursor-pointer">
+                    Don't have an account ?
+                    <span onClick={() => navigate("/register")} className="hover:text-green-600">
+                        {" "}Register
+                    </span> 
+                </p>
                 
                 
             </div>
