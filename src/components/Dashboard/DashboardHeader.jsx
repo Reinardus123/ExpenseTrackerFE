@@ -1,26 +1,7 @@
-import { useEffect, useState } from "react"
-import { dashboardSummary } from "../../service/dashboardService";
 
-function DashboardHeader(){
+function DashboardHeader({summary}){
 
-    const [summary,setSummary] = useState(null);
-
-    async function fetchDashboard(){
-
-        try{
-           const response =  await dashboardSummary();
-           setSummary(response);
-
-        } catch(error){
-            console.log(error);
-        }
-    }
-
-    useEffect(() => {
-        fetchDashboard();
-    },[]);
-
-
+   
     return(
         <div className="w-full mt-6 bg-emerald-700 px-5 py-6 rounded-xl shadow-md">
 

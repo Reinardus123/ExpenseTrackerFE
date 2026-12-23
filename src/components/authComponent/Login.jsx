@@ -5,7 +5,7 @@ import { Lock,Eye,EyeClosed,User } from "lucide-react";
 import { login } from "../../service/authService";
 import Swal from "sweetalert2";
 
-function Login({isOpen}){
+function Login(){
 
     const [showPassword, setShowPassword] = useState(false);
     const [username, setUsername] = useState("");
