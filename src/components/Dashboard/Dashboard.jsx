@@ -1,9 +1,28 @@
+import AddTransaction from "./AddTransaction";
 import DashboardHeader from "./DashboardHeader";
+import { useState,useEffect } from "react";
+import { dashboardSummary } from "../../service/dashboardService";
 
 function Dashboard(){
 
-    const username = localStorage.getItem("username")
-    console.log(username)
+    const username = localStorage.getItem("username");
+     const [summary,setSummary] = useState(null);
+
+    async function fetchDashboard(){
+
+        try{
+           const response =  await dashboardSummary();
+           setSummary(response);
+
+        } catch(error){
+            console.log(error);
+        }
+    }
+
+    useEffect(() => {
+        fetchDashboard();
+    },[]);
+
 
     return (
         
@@ -20,11 +39,15 @@ function Dashboard(){
                 </header>
 
                 <section className="w-full flex justify-center items-center">
-                    <DashboardHeader/>
+                    <DashboardHeader 
+                        summary={summary}
+                    />
                 </section>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <AddTransaction
+                        onTransactionAdded={fetchDashboard}
+                    />
                 </div>
 
             </main>

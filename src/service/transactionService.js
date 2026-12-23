@@ -1,7 +1,7 @@
 import api from "../api/api";
 
 export const addTransaction = async (data) => {
-    const response = await api.post("/expense/addTransaction", data);
+    const response = await api.post("/expense/createTransaction", data);
 
     return response.data;
 }
