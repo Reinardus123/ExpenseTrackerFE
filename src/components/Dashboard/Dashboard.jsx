@@ -2,11 +2,14 @@ import AddTransaction from "./AddTransaction";
 import DashboardHeader from "./DashboardHeader";
 import { useState,useEffect } from "react";
 import { dashboardSummary } from "../../service/dashboardService";
+import Transactionhistory from "./Transactionhistory";
+import { getAllTransaction } from "../../service/transactionService";
 
 function Dashboard(){
 
     const username = localStorage.getItem("username");
      const [summary,setSummary] = useState(null);
+     const [history, setHistory] = useState([]);
 
     async function fetchDashboard(){
 
@@ -19,9 +22,22 @@ function Dashboard(){
         }
     }
 
+    async function fetchHistory(){
+
+        try{
+            const response = await getAllTransaction();
+            setHistory(response);
+            console.log(response);
+        } catch(error){
+            console.log(error);
+        }
+    }
+
     useEffect(() => {
+        fetchHistory();
         fetchDashboard();
     },[]);
+
 
 
     return (
@@ -48,6 +64,8 @@ function Dashboard(){
                     <AddTransaction
                         onTransactionAdded={fetchDashboard}
                     />
+
+                    <Transactionhistory transactions={history}/>
                 </div>
 
             </main>
