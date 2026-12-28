@@ -141,7 +141,7 @@ function AddTransaction({onTransactionAdded}){
 
                 <button 
                     type="submit"
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl transition mt-2 cursor-pointer"
+                    className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-4 rounded-xl transition mt-2 cursor-pointer"
                 >
                     Save Transaction
 

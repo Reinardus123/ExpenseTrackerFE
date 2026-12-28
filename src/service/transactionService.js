@@ -6,8 +6,8 @@ export const addTransaction = async (data) => {
     return response.data;
 }
 
-export const getTransaction = async () => {
-    const response = await api.get("/expense/getTransaction");
+export const getAllTransaction = async () => {
+    const response = await api.get("/expense/getAll");
 
     return response.data;
 }
